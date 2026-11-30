@@ -32,7 +32,7 @@
 
 每一个属性都以自身特有的形式表现实体的本质。思想与广延虽然彼此有别，却都属于同一个实体。属性之间的区别并不会造成实体自身的分割，实体的统一性也不会取消属性之间真实的差异。
 
-{{< figure src="01-substance-attributes.png" alt="01-substance-attributes" class="bw-image-caption" caption="实体通过不同属性表现自身的永恒无限本质。" original="![01-substance-attributes](01-substance-attributes.png)" >}}
+{{< figure src="microsoft-edge-2026-11-30-14-18-17.png" alt="microsoft edge 2026 11 30 14 18 17" class="bw-image-caption" caption="实体通过不同属性表现自身的永恒无限本质。" original="![microsoft edge 2026 11 30 14 18 17](microsoft-edge-2026-11-30-14-18-17.png)" >}}
 
 德勒兹指出，属性的表现具有三个相互关联的方面：首先，每一个属性都表现了某种永恒无限的本质；其次，每一个属性都表现了实体的本质、存在或现实性；最后，每一个属性都表现了实体存在的无限性与必然性，即实体的永恒性。
 
