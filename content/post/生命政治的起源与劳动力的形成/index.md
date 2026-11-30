@@ -1,5 +1,5 @@
 ---
-{ title: 生命政治的起源与劳动力的形成, description: "", categories: [ 哲学 ], tags: [ 福柯, 阿甘本, 维尔诺, 生命政治 ], params: { lang: zh }, date: 2026-11-10T16:18:35+08:00, draft: false, slug: 生命政治的起源与劳动力的形成 }
+{ title: 生命政治的起源与劳动力的形成, description: "", categories: [ 哲学 ], tags: [ 福柯, 阿甘本, 生命政治 ], params: { lang: zh }, date: 2026-11-10T16:18:35+08:00, draft: false, slug: 生命政治的起源与劳动力的形成 }
 ---
 
 本文的讨论基于公众号「实践与文本」2026年10月28日转载的一篇政治哲学论文，题为《生命政治的开端——历史事件的现实性与潜在性》，作者是芬兰学者谢尔盖·普罗佐罗夫（Sergei Prozorov），英文原文发表于2022年的 European Journal of Social Theory。
