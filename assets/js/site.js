@@ -247,13 +247,13 @@
         }
 
         var titleCollator = new Intl.Collator("zh-Hans-CN", { numeric: true, sensitivity: "base" });
-        // Keep one entry per article; date descending, natural title ascending, URL only as final tie-breaker.
+        // Keep one entry per article; date descending, natural title descending, URL only as final tie-breaker.
         posts = Array.from(new Map(posts.map(function (post) {
             return [post.url, post];
         })).values()).sort(function (a, b) {
             if (a.date !== b.date) return a.date > b.date ? -1 : 1;
-            return titleCollator.compare(titleKey(a.title), titleKey(b.title)) ||
-                titleCollator.compare(a.title, b.title) ||
+            return titleCollator.compare(titleKey(b.title), titleKey(a.title)) ||
+                titleCollator.compare(b.title, a.title) ||
                 (a.url < b.url ? -1 : a.url > b.url ? 1 : 0);
         });
 
