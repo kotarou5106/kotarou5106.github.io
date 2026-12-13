@@ -1,9 +1,9 @@
 {{ define "main" }}
 {{- $posts := where site.RegularPages "Section" "post" -}}
-{{- /* Order publication days descending, then URLs ascending for stable ties. */ -}}
+{{- /* Order publication days descending, then titles ascending; the browser applies natural title collation. */ -}}
 {{- $orderedPosts := slice -}}
 {{- range $posts.GroupByDate "2006-01-02" "desc" -}}
-    {{- range sort .Pages "RelPermalink" "asc" -}}
+    {{- range sort .Pages "Title" "asc" -}}
         {{- $orderedPosts = $orderedPosts | append . -}}
     {{- end -}}
 {{- end -}}
@@ -36,11 +36,10 @@
     </header>
 
     <div class="blog-controls animate">
-        <label class="blog-search">
-            <span class="sr-only">Search Blog</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
-            <input type="search" placeholder="Search Blog..." autocomplete="off" data-blog-search>
-        </label>
+        <form class="blog-search" role="search">
+            <button type="submit" aria-label="搜索博客" title="搜索博客"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg></button>
+            <input type="search" aria-label="搜索博客" placeholder="Search Blog..." autocomplete="off" data-blog-search>
+        </form>
 
         <div class="filter-group category-filter" data-filter-group="category">
             <span class="filter-label">Categories</span>
@@ -59,6 +58,7 @@
     </div>
 
     <div class="blog-results animate" data-blog-results aria-live="polite">
+        <p class="blog-search-summary" data-blog-search-summary hidden></p>
         <div data-blog-fallback>
             <ul class="post-list blog-post-list">
             {{- range $posts }}
