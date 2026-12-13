@@ -1,9 +1,9 @@
 {{ define "main" }}
 {{- $posts := where site.RegularPages "Section" "post" -}}
-{{- /* Order publication days descending, then titles ascending; the browser applies natural title collation. */ -}}
+{{- /* Order publication days descending, then titles descending; the browser applies natural title collation. */ -}}
 {{- $orderedPosts := slice -}}
 {{- range $posts.GroupByDate "2006-01-02" "desc" -}}
-    {{- range sort .Pages "Title" "asc" -}}
+    {{- range sort .Pages "Title" "desc" -}}
         {{- $orderedPosts = $orderedPosts | append . -}}
     {{- end -}}
 {{- end -}}
