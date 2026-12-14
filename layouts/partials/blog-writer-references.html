@@ -128,7 +128,7 @@
       {{- if hasPrefix $token "</" -}}
         {{- if and (gt (len $blocked) 0) (eq $tag (index $blocked (sub (len $blocked) 1))) }}{{ $blocked = first (sub (len $blocked) 1) $blocked }}{{ end -}}
       {{- else if eq (len $blocked) 0 -}}
-        {{- if or (in (slice "a" "pre" "code" "script" "style" "textarea" "kbd" "samp" "svg" "math" "mjx-container" "h1" "h2" "h3" "h4" "h5" "h6") $tag) (findRE `(?:class="[^"]*(?:katex|MathJax|footnotes)|role="doc-endnotes"|contenteditable="true"|data-bw-entry="true")` $token) -}}
+        {{- if or (in (slice "a" "pre" "code" "script" "style" "textarea" "kbd" "samp" "svg" "math" "mjx-container") $tag) (findRE `(?:class="[^"]*(?:katex|MathJax|footnotes)|role="doc-endnotes"|contenteditable="true"|data-bw-entry="true")` $token) -}}
           {{- $blocked = $blocked | append $tag -}}
         {{- end -}}
       {{- else if and (eq $tag (index $blocked (sub (len $blocked) 1))) (not (hasSuffix $token "/>")) -}}

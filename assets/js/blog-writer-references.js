@@ -155,7 +155,7 @@ const enhance = function enhanceReferences(root) {
     if (node2.nodeType === 1) {
       const element = node2;
       if (element.matches(
-        "pre, code, script, style, textarea, kbd, samp, svg, math, mjx-container, .katex, .MathJax, .footnotes, [role=doc-endnotes], h1, h2, h3, h4, h5, h6, [contenteditable=true], [data-bw-entry], [data-bw-definition], [data-bw-backlinks]"
+        "pre, code, script, style, textarea, kbd, samp, svg, math, mjx-container, .katex, .MathJax, .footnotes, [role=doc-endnotes], [contenteditable=true], [data-bw-entry], [data-bw-definition], [data-bw-backlinks]"
       ))
         return;
       if (element.tagName === "A") {
