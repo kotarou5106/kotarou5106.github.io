@@ -170,6 +170,9 @@
         var fallback = root.querySelector("[data-blog-fallback]");
         var tagFilters = root.querySelector("[data-tag-filters]");
         var empty = root.querySelector("[data-blog-empty]");
+        var results = root.querySelector("[data-blog-results]");
+        var searchSummary = root.querySelector("[data-blog-search-summary]");
+        var searchMatches = new Map();
         var pagination = root.querySelector("[data-blog-pagination]");
         var pageNumbers = root.querySelector("[data-page-numbers]");
         var previous = root.querySelector("[data-page-prev]");
@@ -188,12 +191,70 @@
             return;
         }
 
-        // Keep one entry per article and a consistent order before filtering/paging.
+        function titleKey(title) {
+            var digits = "零一二三四五六七八九";
+            return String(title || "").replace(/第([零〇一二两三四五六七八九十百千]+)(?=[章节讲卷篇部回])/g, function (_, numeral) {
+                var units = { 十: 10, 百: 100, 千: 1000 };
+                var n = 0, digit = 0;
+                if (!/[十百千]/.test(numeral)) {
+                    return "第" + numeral.replace(/[〇两零一二三四五六七八九]/g, function (ch) {
+                        return ch === "〇" ? "0" : ch === "两" ? "2" : String(digits.indexOf(ch));
+                    });
+                }
+                Array.from(numeral).forEach(function (ch) {
+                    if (units[ch]) { n += (digit || 1) * units[ch]; digit = 0; }
+                    else digit = ch === "两" ? 2 : ch === "〇" ? 0 : digits.indexOf(ch);
+                });
+                return "第" + (n + digit);
+            });
+        }
+
+        function findMatches(value, query) {
+            var text = String(value || "");
+            if (!query) return [];
+            var literal = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+            return Array.from(text.matchAll(new RegExp(literal, "giu")), function (match) {
+                return { start: match.index, end: match.index + match[0].length };
+            });
+        }
+
+        function makeSnippets(value, matches) {
+            var text = String(value || "");
+            var snippets = [];
+            var previousEnd = 0;
+            for (var i = 0; i < matches.length && snippets.length < 3; i += 1) {
+                var match = matches[i];
+                if (match.end <= previousEnd) continue;
+                var start = Math.max(previousEnd, match.start - 40, 0);
+                var end = Math.min(text.length, match.end + 40);
+                snippets.push({ text: text.slice(start, end), before: start > 0, after: end < text.length });
+                previousEnd = end;
+            }
+            return snippets;
+        }
+
+        function appendHighlighted(parent, value, query) {
+            var text = String(value || "");
+            var cursor = 0;
+            findMatches(text, query).forEach(function (match) {
+                parent.appendChild(document.createTextNode(text.slice(cursor, match.start)));
+                var mark = document.createElement("mark");
+                mark.textContent = text.slice(match.start, match.end);
+                parent.appendChild(mark);
+                cursor = match.end;
+            });
+            parent.appendChild(document.createTextNode(text.slice(cursor)));
+        }
+
+        var titleCollator = new Intl.Collator("zh-Hans-CN", { numeric: true, sensitivity: "base" });
+        // Keep one entry per article; date descending, natural title descending, URL only as final tie-breaker.
         posts = Array.from(new Map(posts.map(function (post) {
             return [post.url, post];
         })).values()).sort(function (a, b) {
             if (a.date !== b.date) return a.date > b.date ? -1 : 1;
-            return a.url < b.url ? -1 : a.url > b.url ? 1 : 0;
+            return titleCollator.compare(titleKey(b.title), titleKey(a.title)) ||
+                titleCollator.compare(b.title, a.title) ||
+                (a.url < b.url ? -1 : a.url > b.url ? 1 : 0);
         });
 
         var categoryTags = new Map();
@@ -242,8 +303,13 @@
         }
 
         function matchesSearch(post) {
-            var query = normalize(state.query);
-            return !query || normalize(post.title + " " + post.description + " " + post.body).includes(query);
+            var query = state.query.trim();
+            if (!query) return true;
+            var title = findMatches(post.title, query);
+            var body = findMatches(post.body, query);
+            if (!title.length && !body.length) return false;
+            searchMatches.set(post.url, { title: title, body: body });
+            return true;
         }
 
         function createButton(value, label, category) {
@@ -294,8 +360,26 @@
                 copy.className = "post-list-copy";
                 var title = document.createElement("span");
                 title.className = "post-list-title";
-                title.textContent = post.title;
+                var hit = searchMatches.get(post.url);
+                if (hit) appendHighlighted(title, post.title, state.query.trim());
+                else title.textContent = post.title;
                 copy.appendChild(title);
+                if (hit) {
+                    li.classList.add("blog-search-hit");
+                    var count = document.createElement("span");
+                    count.className = "blog-hit-count";
+                    count.textContent = "正文命中 " + hit.body.length + " 处" +
+                        (hit.title.length ? " · 标题命中 " + hit.title.length + " 处" : "");
+                    copy.appendChild(count);
+                    makeSnippets(post.body, hit.body).forEach(function (part) {
+                        var snippet = document.createElement("span");
+                        snippet.className = "blog-hit-snippet";
+                        if (part.before) snippet.appendChild(document.createTextNode("…"));
+                        appendHighlighted(snippet, part.text, state.query.trim());
+                        if (part.after) snippet.appendChild(document.createTextNode("…"));
+                        copy.appendChild(snippet);
+                    });
+                }
                 var time = document.createElement("time");
                 time.dateTime = post.date;
                 time.textContent = post.dateDisplay;
@@ -307,11 +391,11 @@
         }
 
         function filteredPosts() {
+            searchMatches.clear();
             return posts.filter(function (post) {
-                if (!matchesSearch(post)) return false;
                 if (state.tag && !post.tags.includes(state.tag)) return false;
                 if (state.category && !post.categories.includes(state.category)) return false;
-                return true;
+                return matchesSearch(post);
             });
         }
 
@@ -349,6 +433,8 @@
             var first = (state.page - 1) * postsPerPage;
             var pagePosts = filtered.slice(first, first + postsPerPage);
 
+            searchSummary.hidden = !state.query.trim();
+            searchSummary.textContent = state.query.trim() ? "搜索“" + state.query.trim() + "”：共 " + filtered.length + " 篇文章" : "";
             empty.hidden = filtered.length !== 0;
             pagination.hidden = filtered.length === 0;
             previous.disabled = state.page === 1;
@@ -404,13 +490,13 @@
             }, 250);
         });
 
-        searchInput.addEventListener("keydown", function (event) {
-            if (event.key !== "Enter") return;
+        searchInput.form.addEventListener("submit", function (event) {
             event.preventDefault();
             window.clearTimeout(timer);
             state.query = searchInput.value.trim();
             state.page = 1;
             apply("push", false);
+            if (state.query) results.scrollIntoView({ behavior: "smooth", block: "start" });
         });
 
         pagination.addEventListener("click", function (event) {

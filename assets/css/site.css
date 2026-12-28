@@ -262,16 +262,26 @@ button { font: inherit; }
     width: min(100%, 384px);
 }
 
-.blog-search svg {
+.blog-search button {
     position: absolute;
-    top: 50%;
-    left: 13px;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 39px;
+    display: grid;
+    place-items: center;
+    background: transparent;
+    border: 0;
+    border-radius: 999px;
+    cursor: pointer;
+}
+.blog-search button:hover svg { stroke: var(--heading); }
+.blog-search svg {
     width: 16px;
     height: 16px;
     fill: none;
     stroke: var(--muted);
     stroke-width: 1.8;
-    transform: translateY(-50%);
 }
 
 .blog-search input {
@@ -347,6 +357,14 @@ button { font: inherit; }
 .post-list-description { margin-top: 3px; overflow: hidden; color: var(--muted); font-size: 14px; text-overflow: ellipsis; white-space: nowrap; }
 .post-list-categories { margin-top: 3px; color: var(--muted); font-size: 12px; font-weight: 400; }
 .blog-empty { padding-block: 40px; text-align: center; font-size: 14px; }
+.blog-results { scroll-margin-top: 84px; }
+.blog-search-summary { margin: 0 0 16px; font-size: 14px; color: var(--muted); }
+.blog-search-hit .post-list-title { white-space: normal; overflow-wrap: anywhere; }
+.blog-search-hit a { align-items: flex-start; }
+.blog-hit-count { margin-top: 5px; font-size: 13px; color: var(--muted); }
+.blog-hit-snippet { margin-top: 6px; color: var(--muted); font-size: 14px; line-height: 1.6; overflow-wrap: anywhere; }
+.blog-search-hit mark { background: color-mix(in srgb, var(--heading) 15%, transparent); color: var(--heading); font-weight: 600; border-radius: 2px; }
+
 
 .result-panel { min-height: 240px; }
 .result-enter {
