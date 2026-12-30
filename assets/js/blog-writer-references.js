@@ -13,7 +13,7 @@ const enhance = function enhanceReferences(root) {
       (element) => root.isConnected || !element.closest(".article-preview .markdown-body")
     ).map((element) => element.id)
   );
-  const unique = (preferred) => {
+  const unique2 = (preferred) => {
     let id = preferred;
     for (let suffix = 2; used.has(id); suffix++) id = `${preferred}-${suffix}`;
     used.add(id);
@@ -137,14 +137,14 @@ const enhance = function enhanceReferences(root) {
       (element) => element.id === `ref-${number4}`
     );
     const target = legacy || entry;
-    if (!target.id) target.id = unique(`ref-${number4}`);
+    if (!target.id) target.id = unique2(`ref-${number4}`);
     target.style.scrollMarginTop = "calc(var(--header-height, 80px) + 24px)";
     targets.set(number4, target);
     occurrences.set(number4, []);
   }
   const register = (number4, link2) => {
     const list2 = occurrences.get(number4);
-    if (!link2.id) link2.id = unique(`cite-${number4}-${list2.length + 1}`);
+    if (!link2.id) link2.id = unique2(`cite-${number4}-${list2.length + 1}`);
     link2.setAttribute("href", `#${targets.get(number4).id}`);
     link2.dataset.bwReference = "true";
     link2.setAttribute("aria-label", `\u53C2\u8003\u6587\u732E ${number4}`);
