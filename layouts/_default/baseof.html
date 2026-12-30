@@ -53,6 +53,11 @@
     {{- with resources.Get "css/site.css" | minify | fingerprint }}
     <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
     {{- end }}
+    {{- if .IsPage }}
+    {{- with resources.Get "css/markdown-tables.css" | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+    {{- end }}
+    {{- end }}
     {{- if and .IsPage (or (eq .Section "post") .Params.math) }}
     <script>
         window.MathJax = {

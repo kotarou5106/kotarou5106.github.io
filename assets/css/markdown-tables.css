@@ -1,0 +1,47 @@
+/* Keep Hugo assets/css/markdown-tables.css and Blog Writer src/preview/markdown-tables.css identical. */
+:is(.article-content, .kotarou-article-content) .bw-table-scroll {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    margin: 1.5rem 0;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+}
+
+:is(.article-content, .kotarou-article-content) .bw-table-scroll:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+:is(.article-content, .kotarou-article-content) .bw-table-scroll > table {
+    inline-size: 100%;
+    table-layout: auto;
+    border-collapse: collapse;
+    font-family: inherit;
+    font-size: 1rem;
+    line-height: 1.6;
+    font-variant-numeric: lining-nums tabular-nums;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+:is(.article-content, .kotarou-article-content) .bw-table-scroll > table > :is(thead, tbody) > tr > :is(th, td) {
+    min-inline-size: 4.5em;
+    padding: 0.55em 0.75em;
+    border-block-end: 1px solid var(--line, var(--border));
+    text-align: start;
+    vertical-align: top;
+}
+
+:is(.article-content, .kotarou-article-content) .bw-table-scroll > table > thead > tr > th {
+    background: color-mix(in srgb, currentColor 6%, transparent);
+    font-weight: 600;
+}
+
+:is(.article-content, .kotarou-article-content) .bw-table-scroll > table > tbody > tr:nth-child(even) > td {
+    background: color-mix(in srgb, currentColor 2.5%, transparent);
+}
+
+/* On narrow reading panes, scroll wide tables instead of crushing their columns. */
+:is(.article-content, .kotarou-article-content) .bw-table-scroll > table:has(> thead > tr > th:nth-child(5)) > :is(thead, tbody) > tr > :is(th, td) {
+    min-inline-size: 5.5em;
+}

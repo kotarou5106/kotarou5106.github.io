@@ -749,20 +749,6 @@ html.immersive-switching { scroll-behavior: auto; overflow-anchor: none; }
 .article-content pre:hover .copy-code,
 .copy-code:focus-visible { opacity: 1; }
 
-.article-content table:not(.lntable) {
-    display: block;
-    width: 100%;
-    margin-block: 2em;
-    overflow-x: auto;
-    border-collapse: collapse;
-    font-size: 14px;
-    white-space: nowrap;
-}
-
-.article-content th,
-.article-content td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; }
-.article-content th { color: var(--heading); font-weight: 600; }
-
 .article-content .footnotes { margin-top: 3em; font-size: 14px; }
 .article-content .footnotes hr { margin-bottom: 1.5em; }
 
